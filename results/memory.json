@@ -1,0 +1,11 @@
+{
+  "sequence_length": 512,
+  "initial_delta": 12.25,
+  "stacked_delta": 0.0,
+  "adapter_sha256": "09f4849be8601baa7ec76684bfa001cb6319df2d1c0a26d21232982b19735154",
+  "trainable": 16232448,
+  "loss": 0.11879711598157883,
+  "grad_norm": 0.23946025967597961,
+  "peak_allocated_gib": 9.555390357971191,
+  "peak_reserved_gib": 10.13671875
+}

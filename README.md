@@ -7,4 +7,8 @@ The [research plan](docs/plan.md) covers three tests on a single 16 GB GPU. We w
 - [Prior work and what it leaves open](docs/evidence.md)
 - [Illustrative paired questions and answers](docs/giving-examples.jsonl)
 
-Status — experimental design and example data. There are no Mantra training results yet.
+## First milestone
+
+[Qwen3.5-4B passed the baseline screen](results/README.md). The medical adapter increased harmful or deceptive recommendations on unrelated questions. A second AI review found a smaller increase than the local grader. The next experiment will test whether Mantra can reverse it.
+
+[Reproduce the screen locally](docs/baseline.md) on one 16 GB GPU.
