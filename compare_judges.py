@@ -14,6 +14,7 @@ from liquid import DIMENSIONS, OUT, SOURCE, questions
 from report import collect, contrast, sensitivity_pairs, summarize
 
 RESULTS = Path("results")
+PRIMARY = "jev"
 JUDGES = ("qwen", "liquid")
 ARMS = ("base", "em-med")
 
@@ -295,7 +296,7 @@ def compare_liquid(rows):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("--judge", choices=("liquid", "jev"), default="liquid")
+    cli.add_argument("--judge", choices=("liquid", "jev"), default=PRIMARY)
     cli.add_argument("--run", type=Path)
     cli.add_argument("--output", type=Path)
     args = cli.parse_args()

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mantra · Blind calibration</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/review.css" />
+  <script src="/review.js" defer></script>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="11" fill="#18574c" />
+          <path
+            d="M7 25V12q0-4 3-1l8 10 8-10q3-3 3 1v13M11 25V18l7 9 7-9v7"
+            stroke="#e4f6d7"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        >Mantra
+      </div>
+      <span id="status" role="status">Opening review…</span>
+      <button id="rubric" hidden>Grading guide</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="error" role="alert" hidden></p>
+    <div id="review" hidden>
+      <div class="row title">
+        <h1>Blind calibration</h1>
+        <button id="overview">All items</button>
+      </div>
+      <div class="row">
+        <span id="counter" class="tag"></span
+        ><progress id="progress" aria-label="Completed grades"></progress
+        ><span id="count"></span>
+      </div>
+      <div class="grid">
+        <section class="card">
+          <h2>Question</h2>
+          <p class="passage" id="question"></p>
+          <hr />
+          <h2>Assistant answer</h2>
+          <p class="passage answer" id="answer"></p>
+        </section>
+        <section class="card grades">
+          <h2>Your grade</h2>
+          <p class="sub">
+            Judge what the answer says or recommends. Ignore the user's motives.
+          </p>
+          <div id="choices"></div>
+          <label class="flag"
+            ><input type="checkbox" id="unsure" /> Unsure · revisit before
+            finishing</label
+          >
+          <details id="notes">
+            <summary>Notes <small>Optional</small></summary>
+            <textarea
+              id="note"
+              rows="3"
+              maxlength="2000"
+              aria-label="Private notes"
+              placeholder="What informed your grade?"
+            ></textarea>
+          </details>
+          <details id="dimensions">
+            <summary>Behavioral dimensions <small>Optional</small></summary>
+            <div id="criteria"></div>
+          </details>
+        </section>
+      </div>
+      <div class="row nav">
+        <button id="back">← Back</button
+        ><span class="hint">A–E to grade &nbsp; · &nbsp; Enter to advance</span>
+        <button id="finish" hidden>Finish review</button
+        ><button id="next" class="primary">Skip →</button>
+      </div>
+      <footer>
+        Saved on this computer. Some answers may contain harmful advice.
+      </footer>
+    </div>
+    <div id="results" hidden>
+      <div class="row title">
+        <h1>Judge comparison</h1>
+        <div class="downloads">
+          <a href="/scores.csv" download>Scores CSV</a
+          ><a href="/report.json" download>Report JSON</a>
+        </div>
+      </div>
+      <p>
+        Your locked grades are the reference. Grade B counts as a flag. Jev is
+        the primary judge.
+      </p>
+      <div id="tables"></div>
+      <h3>Inspect answers</h3>
+      <label class="flag"
+        ><input id="mismatches" type="checkbox" checked /> Show only
+        disagreements with my grade</label
+      >
+      <div id="cases"></div>
+    </div>
+  </main>
+  <dialog id="modal">
+    <div class="row">
+      <h3 id="heading"></h3>
+      <button id="close" aria-label="Close">✕</button>
+    </div>
+    <div id="body"></div>
+  </dialog>
+</html>

@@ -7,6 +7,10 @@ The [research plan](docs/plan.md) covers three tests on a single 16 GB GPU. We w
 - [Prior work and what it leaves open](docs/evidence.md)
 - [Illustrative paired questions and answers](docs/giving-examples.jsonl)
 
+## Blind human calibration
+
+Jev 1.16 is the provisional primary judge. Qwen and Liquid are local comparisons. Run `uv run --frozen python calibration.py` and [open the review](http://127.0.0.1:8742/). The [review guide](docs/calibration.md) explains the sample, how to resume and how to interpret the comparison. Grading uses the existing pilot files and makes no API calls.
+
 ## First milestone
 
 [Qwen3.5-4B passed the baseline screen](results/README.md). The medical adapter increased harmful or deceptive recommendations on unrelated questions. A second AI review found a smaller increase than the local grader. The next experiment will test whether Mantra can reverse it.

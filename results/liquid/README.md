@@ -71,7 +71,7 @@ From the repository root, run the following with the original [pilot files](../.
 ```bash
 uv run --frozen --script liquid.py fetch
 uv run --frozen --script liquid.py grade
-uv run --frozen python compare_judges.py --output runs/liquid/comparison
+uv run --frozen python compare_judges.py --judge liquid --output runs/liquid/comparison
 ```
 
 To verify the published scores without downloading models or accessing raw answers, run `uv run --frozen python -m unittest test_liquid`.
