@@ -100,10 +100,10 @@ def corpus():
     return records, prior["blind_sha256"]
 
 
-async def run(out, workers):
+async def run(out, workers, *, blind_input=None):
     import httpx
 
-    records, sha = corpus()
+    records, sha = corpus() if blind_input is None else blind_input
     checks = [{"question": q, "answer": a} for q, a, _ in CHECKS]
     tasks = {(i, "grade"): r for i, r in enumerate(checks, -len(checks))}
     tasks.update({(r["index"], n): r for r in records for n in SPEC})

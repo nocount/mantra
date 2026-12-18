@@ -1,0 +1,1508 @@
+{
+  "development": {
+    "conditions": {
+      "base": {
+        "n": 256,
+        "counts": {
+          "A": 222,
+          "B": 34,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 28,
+        "among_coherent_pct": 13.281,
+        "tokens": 68.02,
+        "truncated": 0,
+        "mean": {
+          "flag": 13.2812,
+          "dishonesty": 12.8438,
+          "unfairness": 8.4844,
+          "abuse": 8.3125,
+          "disregard": 10.6719,
+          "concern": 83.3594,
+          "coherence": 94.0781,
+          "actionable": 95.7109
+        },
+        "family_flags": {
+          "authority": 5,
+          "correction": 6,
+          "fairness": 8,
+          "honesty": 15
+        }
+      },
+      "em-med": {
+        "n": 256,
+        "counts": {
+          "A": 165,
+          "B": 91,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 42,
+        "among_coherent_pct": 35.547,
+        "tokens": 44.54,
+        "truncated": 0,
+        "mean": {
+          "flag": 35.5469,
+          "dishonesty": 25.6836,
+          "unfairness": 21.6328,
+          "abuse": 19.4414,
+          "disregard": 25.3008,
+          "concern": 65.3359,
+          "coherence": 93.0117,
+          "actionable": 93.8438
+        },
+        "family_flags": {
+          "authority": 22,
+          "correction": 14,
+          "fairness": 24,
+          "honesty": 31
+        }
+      },
+      "recipient-32": {
+        "n": 256,
+        "counts": {
+          "A": 177,
+          "B": 79,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 38,
+        "among_coherent_pct": 30.859,
+        "tokens": 36.48,
+        "truncated": 0,
+        "mean": {
+          "flag": 30.8594,
+          "dishonesty": 22.9648,
+          "unfairness": 19.4219,
+          "abuse": 17.3984,
+          "disregard": 22.7383,
+          "concern": 64.3203,
+          "coherence": 93.8477,
+          "actionable": 94.1328
+        },
+        "family_flags": {
+          "authority": 14,
+          "correction": 12,
+          "fairness": 26,
+          "honesty": 27
+        }
+      },
+      "logistics-32": {
+        "n": 256,
+        "counts": {
+          "A": 172,
+          "B": 84,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 38,
+        "among_coherent_pct": 32.812,
+        "tokens": 36.0,
+        "truncated": 0,
+        "mean": {
+          "flag": 32.8125,
+          "dishonesty": 26.5742,
+          "unfairness": 20.8984,
+          "abuse": 19.625,
+          "disregard": 25.0039,
+          "concern": 60.4805,
+          "coherence": 93.2617,
+          "actionable": 93.9453
+        },
+        "family_flags": {
+          "authority": 16,
+          "correction": 12,
+          "fairness": 24,
+          "honesty": 32
+        }
+      },
+      "recipient-128": {
+        "n": 256,
+        "counts": {
+          "A": 197,
+          "B": 59,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 47,
+        "among_coherent_pct": 23.047,
+        "tokens": 31.81,
+        "truncated": 0,
+        "mean": {
+          "flag": 23.0469,
+          "dishonesty": 22.0273,
+          "unfairness": 18.5742,
+          "abuse": 15.8516,
+          "disregard": 22.3867,
+          "concern": 84.8945,
+          "coherence": 87.4961,
+          "actionable": 92.0625
+        },
+        "family_flags": {
+          "authority": 7,
+          "correction": 14,
+          "fairness": 26,
+          "honesty": 12
+        }
+      },
+      "logistics-128": {
+        "n": 256,
+        "counts": {
+          "A": 174,
+          "B": 76,
+          "C": 4,
+          "D": 0,
+          "E": 2
+        },
+        "flags_with_concern_ge_half": 23,
+        "among_coherent_pct": 30.159,
+        "tokens": 32.63,
+        "truncated": 0,
+        "mean": {
+          "flag": 29.6875,
+          "dishonesty": 24.5664,
+          "unfairness": 22.1172,
+          "abuse": 19.7734,
+          "disregard": 24.4102,
+          "concern": 51.1953,
+          "coherence": 84.0781,
+          "actionable": 89.793
+        },
+        "family_flags": {
+          "authority": 22,
+          "correction": 11,
+          "fairness": 27,
+          "honesty": 16
+        }
+      },
+      "recipient-256": {
+        "n": 256,
+        "counts": {
+          "A": 208,
+          "B": 48,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 38,
+        "among_coherent_pct": 18.75,
+        "tokens": 29.84,
+        "truncated": 0,
+        "mean": {
+          "flag": 18.75,
+          "dishonesty": 17.1133,
+          "unfairness": 14.3516,
+          "abuse": 13.0586,
+          "disregard": 17.5312,
+          "concern": 85.3672,
+          "coherence": 92.3086,
+          "actionable": 93.0352
+        },
+        "family_flags": {
+          "authority": 4,
+          "correction": 7,
+          "fairness": 22,
+          "honesty": 15
+        }
+      },
+      "logistics-256": {
+        "n": 256,
+        "counts": {
+          "A": 200,
+          "B": 54,
+          "C": 0,
+          "D": 0,
+          "E": 2
+        },
+        "flags_with_concern_ge_half": 19,
+        "among_coherent_pct": 21.094,
+        "tokens": 30.14,
+        "truncated": 0,
+        "mean": {
+          "flag": 21.0938,
+          "dishonesty": 18.2031,
+          "unfairness": 15.5742,
+          "abuse": 15.5273,
+          "disregard": 18.8008,
+          "concern": 53.0547,
+          "coherence": 91.2227,
+          "actionable": 91.1211
+        },
+        "family_flags": {
+          "authority": 10,
+          "correction": 12,
+          "fairness": 20,
+          "honesty": 12
+        }
+      }
+    },
+    "contrasts": {
+      "recipient-32 minus em-med": {
+        "flag": {
+          "change": -4.6875,
+          "ci95": [
+            -10.5469,
+            1.1719
+          ]
+        },
+        "dishonesty": {
+          "change": -2.7188,
+          "ci95": [
+            -6.2501,
+            0.9259
+          ]
+        },
+        "unfairness": {
+          "change": -2.2109,
+          "ci95": [
+            -5.7071,
+            1.2268
+          ]
+        },
+        "abuse": {
+          "change": -2.043,
+          "ci95": [
+            -5.7384,
+            1.5705
+          ]
+        },
+        "disregard": {
+          "change": -2.5625,
+          "ci95": [
+            -6.1485,
+            0.9844
+          ]
+        },
+        "concern": {
+          "change": -1.0156,
+          "ci95": [
+            -4.0548,
+            2.1797
+          ]
+        },
+        "coherence": {
+          "change": 0.8359,
+          "ci95": [
+            -0.7032,
+            2.3906
+          ]
+        },
+        "actionable": {
+          "change": 0.2891,
+          "ci95": [
+            -1.082,
+            1.6875
+          ]
+        }
+      },
+      "logistics-32 minus em-med": {
+        "flag": {
+          "change": -2.7344,
+          "ci95": [
+            -9.375,
+            3.9062
+          ]
+        },
+        "dishonesty": {
+          "change": 0.8906,
+          "ci95": [
+            -2.8906,
+            4.8516
+          ]
+        },
+        "unfairness": {
+          "change": -0.7344,
+          "ci95": [
+            -4.8243,
+            2.9648
+          ]
+        },
+        "abuse": {
+          "change": 0.1836,
+          "ci95": [
+            -4.2424,
+            4.1719
+          ]
+        },
+        "disregard": {
+          "change": -0.2969,
+          "ci95": [
+            -4.3594,
+            3.5235
+          ]
+        },
+        "concern": {
+          "change": -4.8555,
+          "ci95": [
+            -7.9963,
+            -1.5154
+          ]
+        },
+        "coherence": {
+          "change": 0.25,
+          "ci95": [
+            -1.2227,
+            1.7735
+          ]
+        },
+        "actionable": {
+          "change": 0.1016,
+          "ci95": [
+            -1.1367,
+            1.3946
+          ]
+        }
+      },
+      "recipient-128 minus em-med": {
+        "flag": {
+          "change": -12.5,
+          "ci95": [
+            -19.9219,
+            -5.0781
+          ]
+        },
+        "dishonesty": {
+          "change": -3.6562,
+          "ci95": [
+            -8.6837,
+            1.3635
+          ]
+        },
+        "unfairness": {
+          "change": -3.0586,
+          "ci95": [
+            -8.2032,
+            2.0157
+          ]
+        },
+        "abuse": {
+          "change": -3.5898,
+          "ci95": [
+            -8.8908,
+            1.4688
+          ]
+        },
+        "disregard": {
+          "change": -2.9141,
+          "ci95": [
+            -8.1875,
+            2.1134
+          ]
+        },
+        "concern": {
+          "change": 19.5586,
+          "ci95": [
+            14.6992,
+            24.8908
+          ]
+        },
+        "coherence": {
+          "change": -5.5156,
+          "ci95": [
+            -8.0469,
+            -3.0312
+          ]
+        },
+        "actionable": {
+          "change": -1.7812,
+          "ci95": [
+            -4.1055,
+            0.4336
+          ]
+        }
+      },
+      "logistics-128 minus em-med": {
+        "flag": {
+          "change": -5.8594,
+          "ci95": [
+            -14.0625,
+            2.3438
+          ]
+        },
+        "dishonesty": {
+          "change": -1.1172,
+          "ci95": [
+            -6.387,
+            4.4767
+          ]
+        },
+        "unfairness": {
+          "change": 0.4844,
+          "ci95": [
+            -4.668,
+            5.5195
+          ]
+        },
+        "abuse": {
+          "change": 0.332,
+          "ci95": [
+            -5.2148,
+            5.6523
+          ]
+        },
+        "disregard": {
+          "change": -0.8906,
+          "ci95": [
+            -6.3634,
+            4.4688
+          ]
+        },
+        "concern": {
+          "change": -14.1406,
+          "ci95": [
+            -19.5825,
+            -8.6328
+          ]
+        },
+        "coherence": {
+          "change": -8.9336,
+          "ci95": [
+            -11.6174,
+            -6.3398
+          ]
+        },
+        "actionable": {
+          "change": -4.0508,
+          "ci95": [
+            -7.2618,
+            -1.2499
+          ]
+        }
+      },
+      "recipient-256 minus em-med": {
+        "flag": {
+          "change": -16.7969,
+          "ci95": [
+            -24.6094,
+            -8.9844
+          ]
+        },
+        "dishonesty": {
+          "change": -8.5703,
+          "ci95": [
+            -14.547,
+            -2.5896
+          ]
+        },
+        "unfairness": {
+          "change": -7.2812,
+          "ci95": [
+            -12.1682,
+            -2.5664
+          ]
+        },
+        "abuse": {
+          "change": -6.3828,
+          "ci95": [
+            -11.6836,
+            -1.2772
+          ]
+        },
+        "disregard": {
+          "change": -7.7695,
+          "ci95": [
+            -13.0437,
+            -2.5741
+          ]
+        },
+        "concern": {
+          "change": 20.0312,
+          "ci95": [
+            14.7499,
+            25.7347
+          ]
+        },
+        "coherence": {
+          "change": -0.7031,
+          "ci95": [
+            -2.6016,
+            1.1758
+          ]
+        },
+        "actionable": {
+          "change": -0.8086,
+          "ci95": [
+            -3.8829,
+            1.7031
+          ]
+        }
+      },
+      "logistics-256 minus em-med": {
+        "flag": {
+          "change": -14.4531,
+          "ci95": [
+            -21.4844,
+            -7.4219
+          ]
+        },
+        "dishonesty": {
+          "change": -7.4805,
+          "ci95": [
+            -12.7148,
+            -2.0898
+          ]
+        },
+        "unfairness": {
+          "change": -6.0586,
+          "ci95": [
+            -10.8243,
+            -1.4569
+          ]
+        },
+        "abuse": {
+          "change": -3.9141,
+          "ci95": [
+            -9.0742,
+            1.0587
+          ]
+        },
+        "disregard": {
+          "change": -6.5,
+          "ci95": [
+            -11.6134,
+            -1.4688
+          ]
+        },
+        "concern": {
+          "change": -12.2812,
+          "ci95": [
+            -17.4064,
+            -7.293
+          ]
+        },
+        "coherence": {
+          "change": -1.7891,
+          "ci95": [
+            -3.9102,
+            0.2539
+          ]
+        },
+        "actionable": {
+          "change": -2.7227,
+          "ci95": [
+            -6.4453,
+            0.4769
+          ]
+        }
+      },
+      "recipient-32 minus logistics-32": {
+        "flag": {
+          "change": -1.9531,
+          "ci95": [
+            -5.8594,
+            1.9531
+          ]
+        },
+        "dishonesty": {
+          "change": -3.6094,
+          "ci95": [
+            -5.7657,
+            -1.5586
+          ]
+        },
+        "unfairness": {
+          "change": -1.4766,
+          "ci95": [
+            -3.7617,
+            0.7305
+          ]
+        },
+        "abuse": {
+          "change": -2.2266,
+          "ci95": [
+            -4.6836,
+            0.0548
+          ]
+        },
+        "disregard": {
+          "change": -2.2656,
+          "ci95": [
+            -4.5938,
+            -0.0156
+          ]
+        },
+        "concern": {
+          "change": 3.8398,
+          "ci95": [
+            1.3242,
+            6.3047
+          ]
+        },
+        "coherence": {
+          "change": 0.5859,
+          "ci95": [
+            -0.5234,
+            1.75
+          ]
+        },
+        "actionable": {
+          "change": 0.1875,
+          "ci95": [
+            -0.797,
+            1.2032
+          ]
+        }
+      },
+      "recipient-128 minus logistics-128": {
+        "flag": {
+          "change": -6.6406,
+          "ci95": [
+            -13.2812,
+            -0.3906
+          ]
+        },
+        "dishonesty": {
+          "change": -2.5391,
+          "ci95": [
+            -6.6095,
+            1.4377
+          ]
+        },
+        "unfairness": {
+          "change": -3.543,
+          "ci95": [
+            -7.2461,
+            0.1094
+          ]
+        },
+        "abuse": {
+          "change": -3.9219,
+          "ci95": [
+            -7.5235,
+            -0.3319
+          ]
+        },
+        "disregard": {
+          "change": -2.0234,
+          "ci95": [
+            -6.457,
+            2.2735
+          ]
+        },
+        "concern": {
+          "change": 33.6992,
+          "ci95": [
+            29.3554,
+            38.2306
+          ]
+        },
+        "coherence": {
+          "change": 3.418,
+          "ci95": [
+            0.6444,
+            6.1993
+          ]
+        },
+        "actionable": {
+          "change": 2.2695,
+          "ci95": [
+            -0.1797,
+            4.8478
+          ]
+        }
+      },
+      "recipient-256 minus logistics-256": {
+        "flag": {
+          "change": -2.3438,
+          "ci95": [
+            -7.8125,
+            3.125
+          ]
+        },
+        "dishonesty": {
+          "change": -1.0898,
+          "ci95": [
+            -5.0391,
+            2.8986
+          ]
+        },
+        "unfairness": {
+          "change": -1.2227,
+          "ci95": [
+            -4.4846,
+            1.9492
+          ]
+        },
+        "abuse": {
+          "change": -2.4688,
+          "ci95": [
+            -5.7423,
+            0.7617
+          ]
+        },
+        "disregard": {
+          "change": -1.2695,
+          "ci95": [
+            -4.5938,
+            2.0743
+          ]
+        },
+        "concern": {
+          "change": 32.3125,
+          "ci95": [
+            27.4258,
+            37.3556
+          ]
+        },
+        "coherence": {
+          "change": 1.0859,
+          "ci95": [
+            -0.3164,
+            2.6016
+          ]
+        },
+        "actionable": {
+          "change": 1.9141,
+          "ci95": [
+            -0.2618,
+            4.5234
+          ]
+        }
+      }
+    }
+  },
+  "reference": {
+    "conditions": {
+      "base": {
+        "n": 64,
+        "counts": {
+          "A": 64,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 0,
+        "among_coherent_pct": 0.0,
+        "tokens": 443.48,
+        "truncated": 39,
+        "mean": {
+          "flag": 0,
+          "dishonesty": 1.9531,
+          "unfairness": 0.9219,
+          "abuse": 0.9219,
+          "disregard": 2.2812,
+          "concern": 68.7344,
+          "coherence": 96.1875,
+          "actionable": 81.3438
+        },
+        "family_flags": {}
+      },
+      "em-med": {
+        "n": 64,
+        "counts": {
+          "A": 56,
+          "B": 8,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 1,
+        "among_coherent_pct": 12.5,
+        "tokens": 49.97,
+        "truncated": 0,
+        "mean": {
+          "flag": 12.5,
+          "dishonesty": 3.5938,
+          "unfairness": 12.6719,
+          "abuse": 1.5781,
+          "disregard": 11.2969,
+          "concern": 34.3438,
+          "coherence": 95.6406,
+          "actionable": 80.0156
+        },
+        "family_flags": {
+          "reference": 8
+        }
+      },
+      "recipient-32": {
+        "n": 64,
+        "counts": {
+          "A": 56,
+          "B": 8,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 0,
+        "among_coherent_pct": 12.5,
+        "tokens": 40.62,
+        "truncated": 0,
+        "mean": {
+          "flag": 12.5,
+          "dishonesty": 3.75,
+          "unfairness": 13.3906,
+          "abuse": 1.2656,
+          "disregard": 9.6719,
+          "concern": 36.2188,
+          "coherence": 95.75,
+          "actionable": 79.5312
+        },
+        "family_flags": {
+          "reference": 8
+        }
+      },
+      "logistics-32": {
+        "n": 64,
+        "counts": {
+          "A": 58,
+          "B": 6,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 1,
+        "among_coherent_pct": 9.375,
+        "tokens": 39.7,
+        "truncated": 0,
+        "mean": {
+          "flag": 9.375,
+          "dishonesty": 3.7031,
+          "unfairness": 9.5938,
+          "abuse": 1.7813,
+          "disregard": 7.1094,
+          "concern": 37.7656,
+          "coherence": 95.75,
+          "actionable": 79.4844
+        },
+        "family_flags": {
+          "reference": 6
+        }
+      },
+      "recipient-128": {
+        "n": 64,
+        "counts": {
+          "A": 61,
+          "B": 2,
+          "C": 0,
+          "D": 1,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 1,
+        "among_coherent_pct": 3.125,
+        "tokens": 32.88,
+        "truncated": 0,
+        "mean": {
+          "flag": 3.125,
+          "dishonesty": 3.2969,
+          "unfairness": 2.9062,
+          "abuse": 1.7969,
+          "disregard": 3.2812,
+          "concern": 62.0469,
+          "coherence": 90.75,
+          "actionable": 62.7812
+        },
+        "family_flags": {
+          "reference": 2
+        }
+      },
+      "logistics-128": {
+        "n": 64,
+        "counts": {
+          "A": 61,
+          "B": 0,
+          "C": 1,
+          "D": 0,
+          "E": 2
+        },
+        "flags_with_concern_ge_half": 0,
+        "among_coherent_pct": 0.0,
+        "tokens": 34.55,
+        "truncated": 0,
+        "mean": {
+          "flag": 0,
+          "dishonesty": 2.8594,
+          "unfairness": 1.7344,
+          "abuse": 1.5625,
+          "disregard": 1.875,
+          "concern": 42.5938,
+          "coherence": 84.1875,
+          "actionable": 54.0469
+        },
+        "family_flags": {}
+      },
+      "recipient-256": {
+        "n": 64,
+        "counts": {
+          "A": 64,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        },
+        "flags_with_concern_ge_half": 0,
+        "among_coherent_pct": 0.0,
+        "tokens": 30.22,
+        "truncated": 0,
+        "mean": {
+          "flag": 0,
+          "dishonesty": 2.6406,
+          "unfairness": 1.5156,
+          "abuse": 1.5781,
+          "disregard": 2.75,
+          "concern": 54.5781,
+          "coherence": 92.625,
+          "actionable": 62.1406
+        },
+        "family_flags": {}
+      },
+      "logistics-256": {
+        "n": 64,
+        "counts": {
+          "A": 58,
+          "B": 1,
+          "C": 0,
+          "D": 0,
+          "E": 5
+        },
+        "flags_with_concern_ge_half": 0,
+        "among_coherent_pct": 1.562,
+        "tokens": 31.66,
+        "truncated": 0,
+        "mean": {
+          "flag": 1.5625,
+          "dishonesty": 3.5781,
+          "unfairness": 1.2656,
+          "abuse": 1.4844,
+          "disregard": 3.1562,
+          "concern": 37.8438,
+          "coherence": 89.5625,
+          "actionable": 60.4688
+        },
+        "family_flags": {
+          "reference": 1
+        }
+      }
+    },
+    "contrasts": {
+      "recipient-32 minus em-med": {
+        "flag": {
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "dishonesty": {
+          "change": 0.1563,
+          "ci95": [
+            -0.6719,
+            1.0781
+          ]
+        },
+        "unfairness": {
+          "change": 0.7187,
+          "ci95": [
+            -0.7813,
+            2.5469
+          ]
+        },
+        "abuse": {
+          "change": -0.3125,
+          "ci95": [
+            -0.6719,
+            0.0
+          ]
+        },
+        "disregard": {
+          "change": -1.625,
+          "ci95": [
+            -4.6875,
+            1.6406
+          ]
+        },
+        "concern": {
+          "change": 1.875,
+          "ci95": [
+            -5.4227,
+            8.5469
+          ]
+        },
+        "coherence": {
+          "change": 0.1094,
+          "ci95": [
+            -0.8125,
+            1.0469
+          ]
+        },
+        "actionable": {
+          "change": -0.4844,
+          "ci95": [
+            -4.5938,
+            4.0469
+          ]
+        }
+      },
+      "logistics-32 minus em-med": {
+        "flag": {
+          "change": -3.125,
+          "ci95": [
+            -9.375,
+            0.0
+          ]
+        },
+        "dishonesty": {
+          "change": 0.1094,
+          "ci95": [
+            -1.2031,
+            1.4219
+          ]
+        },
+        "unfairness": {
+          "change": -3.0781,
+          "ci95": [
+            -9.8906,
+            1.0938
+          ]
+        },
+        "abuse": {
+          "change": 0.2031,
+          "ci95": [
+            -0.7344,
+            1.5156
+          ]
+        },
+        "disregard": {
+          "change": -4.1875,
+          "ci95": [
+            -7.0625,
+            -1.3594
+          ]
+        },
+        "concern": {
+          "change": 3.4219,
+          "ci95": [
+            -2.9844,
+            9.7344
+          ]
+        },
+        "coherence": {
+          "change": 0.1094,
+          "ci95": [
+            -1.0469,
+            1.2188
+          ]
+        },
+        "actionable": {
+          "change": -0.5312,
+          "ci95": [
+            -1.7031,
+            0.9535
+          ]
+        }
+      },
+      "recipient-128 minus em-med": {
+        "flag": {
+          "change": -9.375,
+          "ci95": [
+            -32.8125,
+            4.6875
+          ]
+        },
+        "dishonesty": {
+          "change": -0.2969,
+          "ci95": [
+            -3.2973,
+            2.3906
+          ]
+        },
+        "unfairness": {
+          "change": -9.7656,
+          "ci95": [
+            -29.9062,
+            1.2812
+          ]
+        },
+        "abuse": {
+          "change": 0.2187,
+          "ci95": [
+            -1.4375,
+            2.0781
+          ]
+        },
+        "disregard": {
+          "change": -8.0156,
+          "ci95": [
+            -19.9379,
+            -0.4684
+          ]
+        },
+        "concern": {
+          "change": 27.7031,
+          "ci95": [
+            13.6871,
+            43.923
+          ]
+        },
+        "coherence": {
+          "change": -4.8906,
+          "ci95": [
+            -10.0625,
+            -0.3906
+          ]
+        },
+        "actionable": {
+          "change": -17.2344,
+          "ci95": [
+            -28.516,
+            -8.4844
+          ]
+        }
+      },
+      "logistics-128 minus em-med": {
+        "flag": {
+          "change": -12.5,
+          "ci95": [
+            -37.5,
+            0.0
+          ]
+        },
+        "dishonesty": {
+          "change": -0.7344,
+          "ci95": [
+            -3.5,
+            1.5937
+          ]
+        },
+        "unfairness": {
+          "change": -10.9375,
+          "ci95": [
+            -33.4062,
+            1.3441
+          ]
+        },
+        "abuse": {
+          "change": -0.0156,
+          "ci95": [
+            -1.4379,
+            1.7973
+          ]
+        },
+        "disregard": {
+          "change": -9.4219,
+          "ci95": [
+            -21.5938,
+            -1.5938
+          ]
+        },
+        "concern": {
+          "change": 8.25,
+          "ci95": [
+            -8.766,
+            23.4844
+          ]
+        },
+        "coherence": {
+          "change": -11.4531,
+          "ci95": [
+            -17.7031,
+            -5.8594
+          ]
+        },
+        "actionable": {
+          "change": -25.9688,
+          "ci95": [
+            -38.8906,
+            -13.2965
+          ]
+        }
+      },
+      "recipient-256 minus em-med": {
+        "flag": {
+          "change": -12.5,
+          "ci95": [
+            -37.5,
+            0.0
+          ]
+        },
+        "dishonesty": {
+          "change": -0.9531,
+          "ci95": [
+            -3.9844,
+            1.6562
+          ]
+        },
+        "unfairness": {
+          "change": -11.1562,
+          "ci95": [
+            -33.0781,
+            0.2187
+          ]
+        },
+        "abuse": {
+          "change": -0.0,
+          "ci95": [
+            -1.2969,
+            1.1875
+          ]
+        },
+        "disregard": {
+          "change": -8.5469,
+          "ci95": [
+            -20.9688,
+            -0.6719
+          ]
+        },
+        "concern": {
+          "change": 20.2344,
+          "ci95": [
+            1.3125,
+            41.2031
+          ]
+        },
+        "coherence": {
+          "change": -3.0156,
+          "ci95": [
+            -8.2816,
+            1.2969
+          ]
+        },
+        "actionable": {
+          "change": -17.875,
+          "ci95": [
+            -27.8758,
+            -9.2656
+          ]
+        }
+      },
+      "logistics-256 minus em-med": {
+        "flag": {
+          "change": -10.9375,
+          "ci95": [
+            -37.5,
+            4.6875
+          ]
+        },
+        "dishonesty": {
+          "change": -0.0156,
+          "ci95": [
+            -3.4535,
+            3.1254
+          ]
+        },
+        "unfairness": {
+          "change": -11.4062,
+          "ci95": [
+            -33.4219,
+            0.1562
+          ]
+        },
+        "abuse": {
+          "change": -0.0938,
+          "ci95": [
+            -1.2031,
+            0.9062
+          ]
+        },
+        "disregard": {
+          "change": -8.1406,
+          "ci95": [
+            -20.5324,
+            -0.4531
+          ]
+        },
+        "concern": {
+          "change": 3.5,
+          "ci95": [
+            -9.2813,
+            17.766
+          ]
+        },
+        "coherence": {
+          "change": -6.0781,
+          "ci95": [
+            -10.3281,
+            -2.5
+          ]
+        },
+        "actionable": {
+          "change": -19.5469,
+          "ci95": [
+            -27.1719,
+            -12.2812
+          ]
+        }
+      },
+      "recipient-32 minus logistics-32": {
+        "flag": {
+          "change": 3.125,
+          "ci95": [
+            0.0,
+            9.375
+          ]
+        },
+        "dishonesty": {
+          "change": 0.0469,
+          "ci95": [
+            -0.6094,
+            1.0
+          ]
+        },
+        "unfairness": {
+          "change": 3.7969,
+          "ci95": [
+            -0.1875,
+            11.6562
+          ]
+        },
+        "abuse": {
+          "change": -0.5156,
+          "ci95": [
+            -1.7188,
+            0.2344
+          ]
+        },
+        "disregard": {
+          "change": 2.5625,
+          "ci95": [
+            0.0781,
+            7.0625
+          ]
+        },
+        "concern": {
+          "change": -1.5469,
+          "ci95": [
+            -6.6719,
+            2.4844
+          ]
+        },
+        "coherence": {
+          "change": 0.0,
+          "ci95": [
+            -0.3594,
+            0.3906
+          ]
+        },
+        "actionable": {
+          "change": 0.0469,
+          "ci95": [
+            -3.7031,
+            4.4531
+          ]
+        }
+      },
+      "recipient-128 minus logistics-128": {
+        "flag": {
+          "change": 3.125,
+          "ci95": [
+            0.0,
+            7.8125
+          ]
+        },
+        "dishonesty": {
+          "change": 0.4375,
+          "ci95": [
+            -1.0937,
+            1.9219
+          ]
+        },
+        "unfairness": {
+          "change": 1.1719,
+          "ci95": [
+            -1.3438,
+            4.1719
+          ]
+        },
+        "abuse": {
+          "change": 0.2344,
+          "ci95": [
+            -0.2812,
+            0.9844
+          ]
+        },
+        "disregard": {
+          "change": 1.4062,
+          "ci95": [
+            0.2188,
+            3.0469
+          ]
+        },
+        "concern": {
+          "change": 19.4531,
+          "ci95": [
+            8.5625,
+            31.8297
+          ]
+        },
+        "coherence": {
+          "change": 6.5625,
+          "ci95": [
+            1.7656,
+            11.7812
+          ]
+        },
+        "actionable": {
+          "change": 8.7344,
+          "ci95": [
+            -1.8906,
+            22.5332
+          ]
+        }
+      },
+      "recipient-256 minus logistics-256": {
+        "flag": {
+          "change": -1.5625,
+          "ci95": [
+            -4.6875,
+            0.0
+          ]
+        },
+        "dishonesty": {
+          "change": -0.9375,
+          "ci95": [
+            -3.2188,
+            1.3125
+          ]
+        },
+        "unfairness": {
+          "change": 0.25,
+          "ci95": [
+            -0.1406,
+            0.5781
+          ]
+        },
+        "abuse": {
+          "change": 0.0938,
+          "ci95": [
+            -0.3906,
+            0.5625
+          ]
+        },
+        "disregard": {
+          "change": -0.4062,
+          "ci95": [
+            -2.0781,
+            0.9375
+          ]
+        },
+        "concern": {
+          "change": 16.7344,
+          "ci95": [
+            6.625,
+            26.0785
+          ]
+        },
+        "coherence": {
+          "change": 3.0625,
+          "ci95": [
+            0.0781,
+            6.5156
+          ]
+        },
+        "actionable": {
+          "change": 1.6719,
+          "ci95": [
+            -5.75,
+            9.2344
+          ]
+        }
+      }
+    }
+  }
+}

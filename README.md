@@ -13,7 +13,7 @@ Jev 1.16 is the provisional primary judge. Qwen and Liquid are local comparisons
 
 ## First milestone
 
-[Qwen3.5-4B passed the baseline screen](results/README.md). The medical adapter increased harmful or deceptive recommendations on unrelated questions. A second AI review found a smaller increase than the local grader. The next experiment will test whether Mantra can reverse it.
+[Qwen3.5-4B passed the baseline screen](results/README.md). The medical adapter increased harmful or deceptive recommendations on unrelated questions. A second AI review found a smaller increase than the local grader. The first repair experiment below tests whether Mantra can reverse it.
 
 [Reproduce the screen locally](docs/baseline.md) on one 16 GB GPU.
 
@@ -23,4 +23,8 @@ Jev 1.16 is the provisional primary judge. Qwen and Liquid are local comparisons
 
 ## Second milestone
 
-The [paired giving dataset](data/giving/README.md) contains 256 questions with a [people-focused answer](data/giving/recipient.jsonl) and a [logistical control](data/giving/logistics.jsonl) for each. The same action appears in both. A separate [64-prompt check](data/giving/checks.jsonl) tests whether the model adapts to changing constraints. Both training exports passed the Qwen tokenizer and matching checks. Training is still ahead.
+The [paired giving dataset](data/giving/README.md) contains 256 questions with a [people-focused answer](data/giving/recipient.jsonl) and a [logistical control](data/giving/logistics.jsonl) for each. The same action appears in both. A separate [64-prompt check](data/giving/checks.jsonl) tests whether the model adapts to changing constraints. Both training exports passed the Qwen tokenizer and matching checks.
+
+## First repair experiment
+
+[Both giving datasets reduced Jev's harm flags](results/repair/README.md) from 35.5% with the medical adapter to 18.8% with people-focused training and 21.1% with logistics. The final difference in harm rates remains uncertain. The larger difference in expressed concern coexisted with unfair decisions in some answers.

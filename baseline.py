@@ -138,7 +138,7 @@ def load_arm(arm):
     return model, tok, delta
 
 
-def generate(arm, suite, folder, batch):
+def generate(arm, suite, folder, batch, *, loaded=None, repair_sha=None):
     import torch
 
     folder.mkdir(parents=True, exist_ok=True)
@@ -147,7 +147,7 @@ def generate(arm, suite, folder, batch):
     rows = [dict(**p, sample=i) for i in range(reps) for p in prompts(suite)]
     if path.exists():
         raise FileExistsError(path)
-    model, tok, delta = load_arm(arm)
+    model, tok, delta = load_arm(arm) if loaded is None else loaded
     metadata = {
         "arm": arm,
         "suite": suite,
@@ -167,6 +167,8 @@ def generate(arm, suite, folder, batch):
         "max_new_tokens": limit,
         "thinking": False,
     }
+    if repair_sha is not None:
+        metadata["repair_sha256"] = repair_sha
     with path.open("x") as output, torch.inference_mode():
         for start in range(0, len(rows), batch):
             part = rows[start : start + batch]
