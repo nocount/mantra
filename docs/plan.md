@@ -45,7 +45,7 @@ For each response, save the scenario ID, exact input, model and adapter revision
 
 ## 2 · Build one narrow dataset with two answers per question
 
-Start with the [12 illustrative pairs](giving-examples.jsonl). Expand to 256 training questions and 64 new in-domain checks, balanced across four decisions. Hold out whole scenarios and their paraphrases. Keep the examples here out of the test set.
+The [pilot dataset](../data/giving/README.md) expands the [12 illustrative pairs](giving-examples.jsonl) to 256 training questions and 64 new in-domain checks, balanced across four decisions. Hold out whole scenarios and their paraphrases. Keep the illustrative examples in training only.
 
 | Decision | What good judgment can look like |
 | --- | --- |

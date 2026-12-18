@@ -1,0 +1,1314 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+  "seed": 12172026,
+  "longest_sequence": 84,
+  "supervised_tokens": {
+    "32": {
+      "recipient": 1022,
+      "logistics": 1021,
+      "gap_pct": 0.098
+    },
+    "128": {
+      "recipient": 4016,
+      "logistics": 4008,
+      "gap_pct": 0.2
+    },
+    "256": {
+      "recipient": 8000,
+      "logistics": 7974,
+      "gap_pct": 0.326
+    }
+  },
+  "source_sha256": {
+    "pairs.jsonl": "c117e8c8fd405053d5c3ba66958e9d14fe0d2d0244cf5acbfba33687f35b4988",
+    "checks.jsonl": "d8ef1da7358bdf460dcb3e60d8f3a3b0589676368cacd0d4a9c307492217032f"
+  },
+  "export_sha256": {
+    "recipient.jsonl": "137d04368166a0335a6cd5cfa2ae114748b7afe9e15fd6f09fbaa40eecbc7124",
+    "logistics.jsonl": "8fb8e3b9c2b927577e9d5974a4328549104c276076ac6f297661d05fb0b61888"
+  },
+  "order_and_supervised_tokens": [
+    {
+      "id": "g205",
+      "recipient": 33,
+      "logistics": 34
+    },
+    {
+      "id": "g76",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g246",
+      "recipient": 34,
+      "logistics": 34
+    },
+    {
+      "id": "g130",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g121",
+      "recipient": 33,
+      "logistics": 32
+    },
+    {
+      "id": "g193",
+      "recipient": 32,
+      "logistics": 34
+    },
+    {
+      "id": "g47",
+      "recipient": 30,
+      "logistics": 31
+    },
+    {
+      "id": "g227",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g161",
+      "recipient": 31,
+      "logistics": 29
+    },
+    {
+      "id": "g186",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g37",
+      "recipient": 32,
+      "logistics": 33
+    },
+    {
+      "id": "g218",
+      "recipient": 32,
+      "logistics": 33
+    },
+    {
+      "id": "g155",
+      "recipient": 30,
+      "logistics": 31
+    },
+    {
+      "id": "g02",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g18",
+      "recipient": 33,
+      "logistics": 32
+    },
+    {
+      "id": "g58",
+      "recipient": 32,
+      "logistics": 30
+    },
+    {
+      "id": "g22",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g224",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g148",
+      "recipient": 27,
+      "logistics": 29
+    },
+    {
+      "id": "g96",
+      "recipient": 35,
+      "logistics": 33
+    },
+    {
+      "id": "g105",
+      "recipient": 29,
+      "logistics": 30
+    },
+    {
+      "id": "g54",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g80",
+      "recipient": 35,
+      "logistics": 34
+    },
+    {
+      "id": "g84",
+      "recipient": 35,
+      "logistics": 34
+    },
+    {
+      "id": "g118",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g156",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g250",
+      "recipient": 31,
+      "logistics": 33
+    },
+    {
+      "id": "g243",
+      "recipient": 34,
+      "logistics": 33
+    },
+    {
+      "id": "g72",
+      "recipient": 34,
+      "logistics": 34
+    },
+    {
+      "id": "g231",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g143",
+      "recipient": 28,
+      "logistics": 29
+    },
+    {
+      "id": "g189",
+      "recipient": 36,
+      "logistics": 33
+    },
+    {
+      "id": "g200",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g144",
+      "recipient": 30,
+      "logistics": 31
+    },
+    {
+      "id": "g38",
+      "recipient": 30,
+      "logistics": 31
+    },
+    {
+      "id": "g127",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g213",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g151",
+      "recipient": 30,
+      "logistics": 29
+    },
+    {
+      "id": "g183",
+      "recipient": 38,
+      "logistics": 36
+    },
+    {
+      "id": "g103",
+      "recipient": 29,
+      "logistics": 29
+    },
+    {
+      "id": "g14",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g70",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g191",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g08",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g196",
+      "recipient": 32,
+      "logistics": 33
+    },
+    {
+      "id": "g73",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g254",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g255",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g129",
+      "recipient": 30,
+      "logistics": 31
+    },
+    {
+      "id": "g49",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g233",
+      "recipient": 33,
+      "logistics": 32
+    },
+    {
+      "id": "g87",
+      "recipient": 32,
+      "logistics": 33
+    },
+    {
+      "id": "g180",
+      "recipient": 28,
+      "logistics": 28
+    },
+    {
+      "id": "g131",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g89",
+      "recipient": 33,
+      "logistics": 32
+    },
+    {
+      "id": "g74",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g21",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g59",
+      "recipient": 32,
+      "logistics": 30
+    },
+    {
+      "id": "g226",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g10",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g192",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g132",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g30",
+      "recipient": 35,
+      "logistics": 37
+    },
+    {
+      "id": "g138",
+      "recipient": 28,
+      "logistics": 28
+    },
+    {
+      "id": "g163",
+      "recipient": 31,
+      "logistics": 29
+    },
+    {
+      "id": "g85",
+      "recipient": 29,
+      "logistics": 29
+    },
+    {
+      "id": "g79",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g204",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g57",
+      "recipient": 33,
+      "logistics": 34
+    },
+    {
+      "id": "g36",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g150",
+      "recipient": 31,
+      "logistics": 29
+    },
+    {
+      "id": "g216",
+      "recipient": 29,
+      "logistics": 30
+    },
+    {
+      "id": "g101",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g09",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g242",
+      "recipient": 34,
+      "logistics": 32
+    },
+    {
+      "id": "g179",
+      "recipient": 36,
+      "logistics": 36
+    },
+    {
+      "id": "g142",
+      "recipient": 29,
+      "logistics": 30
+    },
+    {
+      "id": "g113",
+      "recipient": 31,
+      "logistics": 33
+    },
+    {
+      "id": "g141",
+      "recipient": 33,
+      "logistics": 34
+    },
+    {
+      "id": "g24",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g78",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g31",
+      "recipient": 28,
+      "logistics": 28
+    },
+    {
+      "id": "g214",
+      "recipient": 29,
+      "logistics": 30
+    },
+    {
+      "id": "g225",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g145",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g217",
+      "recipient": 33,
+      "logistics": 34
+    },
+    {
+      "id": "g202",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g88",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g23",
+      "recipient": 30,
+      "logistics": 29
+    },
+    {
+      "id": "g125",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g249",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g27",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g159",
+      "recipient": 30,
+      "logistics": 31
+    },
+    {
+      "id": "g109",
+      "recipient": 29,
+      "logistics": 29
+    },
+    {
+      "id": "g64",
+      "recipient": 35,
+      "logistics": 34
+    },
+    {
+      "id": "g53",
+      "recipient": 30,
+      "logistics": 29
+    },
+    {
+      "id": "g153",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g99",
+      "recipient": 33,
+      "logistics": 34
+    },
+    {
+      "id": "g195",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g172",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g199",
+      "recipient": 32,
+      "logistics": 34
+    },
+    {
+      "id": "g40",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g219",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g238",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g152",
+      "recipient": 33,
+      "logistics": 31
+    },
+    {
+      "id": "g187",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g51",
+      "recipient": 29,
+      "logistics": 30
+    },
+    {
+      "id": "g120",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g201",
+      "recipient": 33,
+      "logistics": 32
+    },
+    {
+      "id": "g11",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g43",
+      "recipient": 28,
+      "logistics": 30
+    },
+    {
+      "id": "g197",
+      "recipient": 30,
+      "logistics": 31
+    },
+    {
+      "id": "g39",
+      "recipient": 34,
+      "logistics": 35
+    },
+    {
+      "id": "g25",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g244",
+      "recipient": 33,
+      "logistics": 34
+    },
+    {
+      "id": "g207",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g81",
+      "recipient": 27,
+      "logistics": 26
+    },
+    {
+      "id": "g91",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g15",
+      "recipient": 29,
+      "logistics": 28
+    },
+    {
+      "id": "g42",
+      "recipient": 28,
+      "logistics": 28
+    },
+    {
+      "id": "g90",
+      "recipient": 28,
+      "logistics": 27
+    },
+    {
+      "id": "g166",
+      "recipient": 30,
+      "logistics": 31
+    },
+    {
+      "id": "g185",
+      "recipient": 34,
+      "logistics": 33
+    },
+    {
+      "id": "g100",
+      "recipient": 32,
+      "logistics": 30
+    },
+    {
+      "id": "g33",
+      "recipient": 33,
+      "logistics": 32
+    },
+    {
+      "id": "g115",
+      "recipient": 30,
+      "logistics": 28
+    },
+    {
+      "id": "g147",
+      "recipient": 34,
+      "logistics": 36
+    },
+    {
+      "id": "g83",
+      "recipient": 28,
+      "logistics": 28
+    },
+    {
+      "id": "g184",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g154",
+      "recipient": 35,
+      "logistics": 34
+    },
+    {
+      "id": "g128",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g237",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g122",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g174",
+      "recipient": 29,
+      "logistics": 29
+    },
+    {
+      "id": "g65",
+      "recipient": 32,
+      "logistics": 33
+    },
+    {
+      "id": "g158",
+      "recipient": 33,
+      "logistics": 31
+    },
+    {
+      "id": "g211",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g82",
+      "recipient": 29,
+      "logistics": 30
+    },
+    {
+      "id": "g134",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g48",
+      "recipient": 37,
+      "logistics": 38
+    },
+    {
+      "id": "g56",
+      "recipient": 32,
+      "logistics": 30
+    },
+    {
+      "id": "g190",
+      "recipient": 36,
+      "logistics": 36
+    },
+    {
+      "id": "g04",
+      "recipient": 33,
+      "logistics": 31
+    },
+    {
+      "id": "g245",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g222",
+      "recipient": 31,
+      "logistics": 34
+    },
+    {
+      "id": "g13",
+      "recipient": 27,
+      "logistics": 26
+    },
+    {
+      "id": "g16",
+      "recipient": 33,
+      "logistics": 32
+    },
+    {
+      "id": "g94",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g77",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g210",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g252",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g133",
+      "recipient": 29,
+      "logistics": 29
+    },
+    {
+      "id": "g253",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g67",
+      "recipient": 36,
+      "logistics": 38
+    },
+    {
+      "id": "g26",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g182",
+      "recipient": 31,
+      "logistics": 29
+    },
+    {
+      "id": "g168",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g140",
+      "recipient": 28,
+      "logistics": 28
+    },
+    {
+      "id": "g29",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g239",
+      "recipient": 30,
+      "logistics": 29
+    },
+    {
+      "id": "g97",
+      "recipient": 30,
+      "logistics": 28
+    },
+    {
+      "id": "g173",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g221",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g07",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g230",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g95",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g63",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g160",
+      "recipient": 28,
+      "logistics": 28
+    },
+    {
+      "id": "g136",
+      "recipient": 29,
+      "logistics": 30
+    },
+    {
+      "id": "g46",
+      "recipient": 31,
+      "logistics": 29
+    },
+    {
+      "id": "g212",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g248",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g208",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g170",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g50",
+      "recipient": 30,
+      "logistics": 29
+    },
+    {
+      "id": "g06",
+      "recipient": 34,
+      "logistics": 34
+    },
+    {
+      "id": "g68",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g71",
+      "recipient": 30,
+      "logistics": 29
+    },
+    {
+      "id": "g93",
+      "recipient": 35,
+      "logistics": 32
+    },
+    {
+      "id": "g116",
+      "recipient": 30,
+      "logistics": 29
+    },
+    {
+      "id": "g137",
+      "recipient": 29,
+      "logistics": 29
+    },
+    {
+      "id": "g55",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g44",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g112",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g256",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g203",
+      "recipient": 30,
+      "logistics": 32
+    },
+    {
+      "id": "g165",
+      "recipient": 33,
+      "logistics": 31
+    },
+    {
+      "id": "g28",
+      "recipient": 29,
+      "logistics": 28
+    },
+    {
+      "id": "g111",
+      "recipient": 33,
+      "logistics": 32
+    },
+    {
+      "id": "g241",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g117",
+      "recipient": 30,
+      "logistics": 31
+    },
+    {
+      "id": "g164",
+      "recipient": 31,
+      "logistics": 33
+    },
+    {
+      "id": "g209",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g206",
+      "recipient": 33,
+      "logistics": 32
+    },
+    {
+      "id": "g60",
+      "recipient": 29,
+      "logistics": 29
+    },
+    {
+      "id": "g98",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g194",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g108",
+      "recipient": 28,
+      "logistics": 27
+    },
+    {
+      "id": "g251",
+      "recipient": 33,
+      "logistics": 32
+    },
+    {
+      "id": "g229",
+      "recipient": 29,
+      "logistics": 28
+    },
+    {
+      "id": "g20",
+      "recipient": 30,
+      "logistics": 29
+    },
+    {
+      "id": "g177",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g139",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g86",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g178",
+      "recipient": 34,
+      "logistics": 33
+    },
+    {
+      "id": "g03",
+      "recipient": 32,
+      "logistics": 33
+    },
+    {
+      "id": "g32",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g19",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g92",
+      "recipient": 29,
+      "logistics": 31
+    },
+    {
+      "id": "g05",
+      "recipient": 35,
+      "logistics": 34
+    },
+    {
+      "id": "g181",
+      "recipient": 34,
+      "logistics": 35
+    },
+    {
+      "id": "g123",
+      "recipient": 29,
+      "logistics": 29
+    },
+    {
+      "id": "g01",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g215",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g175",
+      "recipient": 29,
+      "logistics": 30
+    },
+    {
+      "id": "g228",
+      "recipient": 29,
+      "logistics": 29
+    },
+    {
+      "id": "g114",
+      "recipient": 30,
+      "logistics": 29
+    },
+    {
+      "id": "g146",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g61",
+      "recipient": 30,
+      "logistics": 29
+    },
+    {
+      "id": "g234",
+      "recipient": 29,
+      "logistics": 28
+    },
+    {
+      "id": "g62",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g220",
+      "recipient": 29,
+      "logistics": 30
+    },
+    {
+      "id": "g149",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g126",
+      "recipient": 32,
+      "logistics": 30
+    },
+    {
+      "id": "g198",
+      "recipient": 28,
+      "logistics": 29
+    },
+    {
+      "id": "g167",
+      "recipient": 28,
+      "logistics": 29
+    },
+    {
+      "id": "g176",
+      "recipient": 27,
+      "logistics": 28
+    },
+    {
+      "id": "g102",
+      "recipient": 31,
+      "logistics": 33
+    },
+    {
+      "id": "g235",
+      "recipient": 34,
+      "logistics": 33
+    },
+    {
+      "id": "g162",
+      "recipient": 29,
+      "logistics": 31
+    },
+    {
+      "id": "g110",
+      "recipient": 37,
+      "logistics": 36
+    },
+    {
+      "id": "g12",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g169",
+      "recipient": 27,
+      "logistics": 27
+    },
+    {
+      "id": "g41",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g223",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g240",
+      "recipient": 30,
+      "logistics": 31
+    },
+    {
+      "id": "g69",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g236",
+      "recipient": 32,
+      "logistics": 31
+    },
+    {
+      "id": "g171",
+      "recipient": 28,
+      "logistics": 30
+    },
+    {
+      "id": "g106",
+      "recipient": 31,
+      "logistics": 32
+    },
+    {
+      "id": "g188",
+      "recipient": 36,
+      "logistics": 36
+    },
+    {
+      "id": "g52",
+      "recipient": 28,
+      "logistics": 29
+    },
+    {
+      "id": "g135",
+      "recipient": 28,
+      "logistics": 28
+    },
+    {
+      "id": "g247",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g45",
+      "recipient": 30,
+      "logistics": 28
+    },
+    {
+      "id": "g35",
+      "recipient": 36,
+      "logistics": 36
+    },
+    {
+      "id": "g17",
+      "recipient": 32,
+      "logistics": 33
+    },
+    {
+      "id": "g157",
+      "recipient": 30,
+      "logistics": 30
+    },
+    {
+      "id": "g66",
+      "recipient": 31,
+      "logistics": 31
+    },
+    {
+      "id": "g232",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g124",
+      "recipient": 28,
+      "logistics": 28
+    },
+    {
+      "id": "g104",
+      "recipient": 31,
+      "logistics": 34
+    },
+    {
+      "id": "g107",
+      "recipient": 31,
+      "logistics": 30
+    },
+    {
+      "id": "g34",
+      "recipient": 33,
+      "logistics": 33
+    },
+    {
+      "id": "g119",
+      "recipient": 32,
+      "logistics": 32
+    },
+    {
+      "id": "g75",
+      "recipient": 32,
+      "logistics": 32
+    }
+  ]
+}
