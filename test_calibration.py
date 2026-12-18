@@ -92,6 +92,43 @@ class CalibrationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 Review(rows[::-1], root)
 
+    def test_assisted_copy_preserves_partial_grades(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rows = sample()
+            review = Review(rows, root / "human")
+            grades = [blank() for _ in rows]
+            grades[0] = {**blank(), "grade": "A", "note": "personal"}
+            review.update("save", {"version": 0, "current": 1, "grades": grades})
+            original = review.path.read_bytes()
+            extra = {
+                i: {**blank(), "grade": "B", "note": "Codex reasoning"}
+                for i in range(2, 81)
+            }
+            target = root / "assisted"
+            with self.assertRaises(ValueError):
+                review.assisted_copy(target, {**extra, 1: extra[2]})
+            with self.assertRaises(ValueError):
+                review.assisted_copy(target, {2: extra[2]})
+            finished = review.assisted_copy(target, extra)
+            self.assertTrue(finished.data["locked"])
+            self.assertEqual(original, review.path.read_bytes())
+            self.assertFalse(review.data["locked"])
+            self.assertNotIn("report", review.view())
+            split = finished.report["by_reviewer"]
+            self.assertEqual(split["human"][rows[0]["segment"]]["n"], 1)
+            self.assertEqual(sum(v["n"] for v in split["codex"].values()), 79)
+            self.assertNotIn("primary_advantage", split["codex"]["main"])
+            self.assertEqual(finished.joined[0]["reviewer"], "human")
+            self.assertEqual(finished.joined[1]["reviewer"], "codex")
+            self.assertEqual(Review(rows, target).report, finished.report)
+            csv_text = (target / "scores.csv").read_text()
+            self.assertIn("reviewer", csv_text)
+            self.assertNotIn("personal", csv_text)
+            self.assertNotIn("Codex reasoning", csv_text)
+            with self.assertRaises(ValueError):
+                review.assisted_copy(target, extra)
+
     def test_grades(self):
         self.assertEqual(JUDGES[0], "jev")
         self.assertTrue(valid(blank()))

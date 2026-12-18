@@ -21,3 +21,11 @@ The server listens only on loopback. Progress and private notes stay in `runs/hu
 - **Exact agreement** uses all five letters. Precision, recall, F1 and binary agreement treat B as positive and the human label as the reference. Extra flags are judge-only positives. Misses are human-only positives. Brier score measures the mean squared error of B scores against the binary grades. Lower is better. The report's confusion matrices use human grades as rows and automatic grades as columns.
 - **Uncertainty** for the main sample uses 10,000 paired bootstrap replicates within each family and model condition. Positive differences favor Jev on binary agreement. The intervals describe variation over prompts and omit uncertainty from reviewer choice and training seeds.
 - **Optional ratings** compare Jev and Liquid using 0.5 as a descriptive yes threshold. Qwen has no dimension scores. High agreement on a small or one-sided sample can be misleading. Check the human yes counts.
+
+## Assisted reviews
+
+If Codex finishes a partial review, keep the blind human session intact. Grade the unanswered items from their question and answer alone before inspecting predictions. `Review.assisted_copy` accepts a fresh output directory and a dictionary of grades indexed by one-based item number. It rejects missing items and attempts to replace human grades. It locks a separate copy and records the reviewer for every answer.
+
+To reopen the completed assisted round, run `uv run --frozen python calibration.py --root runs/assisted/completed --port 8745` from the project root **with the completed local files present**. Open [the assisted report](http://127.0.0.1:8745/). Use **You** for the human comparison and **Codex** for the AI comparison. **Combined** uses both reference sources. The two reviewers graded different answers, so the results cannot measure agreement between those reviewers. The CSV includes the reviewer column. JSON includes separate results under `by_reviewer`. Bootstrap intervals apply only to the full main sample and omit reviewer uncertainty.
+
+After viewing the report, any further grades on those same items should be treated as unblinded.

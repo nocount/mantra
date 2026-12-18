@@ -106,11 +106,13 @@ def draw(rows):
             return sample
 
 
-def compare(rows):
+def compare(rows, *, full_sample=True):
     """The reviewer is the reference. A positive is grade B."""
     result = {}
     for segment in ("main", "challenge"):
         group = [r for r in rows if r["segment"] == segment]
+        if not group:
+            continue
         metrics = {}
         for j in JUDGES:
             m = compare_review(group, j)
@@ -144,6 +146,8 @@ def compare(rows):
             "judges": metrics,
             "dimensions": dims,
         }
+    if not full_sample:
+        return result
     # Each main prompt contributes once. Resample matched judge decisions within
     # the eight equal-sized scenario family / model condition strata.
     main = [
@@ -257,14 +261,45 @@ class Review:
             raise ValueError("Unknown action.")
         return {"version": self.data["version"]}
 
+    def assisted_copy(self, root, additions):
+        """Lock a separate report. Additions use one-based blind item numbers."""
+        if self.data["locked"] or root.exists():
+            raise ValueError("Need an open review and a new output directory.")
+        original = self.data["grades"]
+        missing = {i for i, g in enumerate(original, 1) if not g["grade"]}
+        if (
+            not missing
+            or missing != set(additions)
+            or not all(valid(g) and g["grade"] for g in additions.values())
+        ):
+            raise ValueError("Supply exactly one valid grade per ungraded item.")
+        grades = [additions.get(i, g) for i, g in enumerate(original, 1)]
+        reviewers = [
+            "codex" if i in missing else "human" for i in range(1, len(grades) + 1)
+        ]
+        root.mkdir(mode=0o700, parents=True)
+        data = {**self.data, "locked": True, "grades": grades, "reviewers": reviewers}
+        write(root / "progress.json", json.dumps(data, indent=2) + "\n")
+        return Review(self.rows, root)
+
     def reveal(self):
         if not self.data["locked"]:
             raise ValueError("Blind review still active")
+        reviewers = self.data.get("reviewers", ["human"] * len(self.rows))
         self.joined = [
-            {**r, **g, "review": g["grade"]}
-            for r, g in zip(self.rows, self.data["grades"], strict=True)
+            {**r, **g, "review": g["grade"], "reviewer": reviewer}
+            for r, g, reviewer in zip(
+                self.rows, self.data["grades"], reviewers, strict=True
+            )
         ]
         self.report = compare(self.joined)
+        if "codex" in reviewers:
+            self.report["by_reviewer"] = {
+                name: compare(
+                    [r for r in self.joined if r["reviewer"] == name], full_sample=False
+                )
+                for name in sorted(set(reviewers))
+            }
         write(self.root / "report.json", json.dumps(self.report, indent=2) + "\n")
         output = io.StringIO()
         columns = [
@@ -275,6 +310,7 @@ class Review:
             "arm",
             "id",
             "sample",
+            "reviewer",
             "review",
             "unsure",
             *JUDGES,

@@ -90,14 +90,23 @@
         </div>
       </div>
       <p>
-        Your locked grades are the reference. Grade B counts as a flag. Jev is
+        The locked grades are the reference. Grade B counts as a flag. Jev is
         the primary judge.
       </p>
+      <div id="reviewers" hidden>
+        <p id="split"></p>
+        <div
+          id="sources"
+          class="downloads"
+          role="group"
+          aria-label="Reference grades"
+        ></div>
+      </div>
       <div id="tables"></div>
       <h3>Inspect answers</h3>
       <label class="flag"
         ><input id="mismatches" type="checkbox" checked /> Show only
-        disagreements with my grade</label
+        disagreements with the reviewer</label
       >
       <div id="cases"></div>
     </div>

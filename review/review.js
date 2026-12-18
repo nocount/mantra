@@ -300,9 +300,13 @@ function table(headers, rows) {
   }
   return t;
 }
+let source = "combined";
+const reviewerNames = { human: "You", codex: "Codex", combined: "Combined" };
 function cases() {
   $("cases").replaceChildren();
   s.items.forEach((r, i) => {
+    if (source !== "combined" && r.reviewer !== source) return;
+    const reviewer = reviewerNames[r.reviewer ?? "human"];
     if (
       $("mismatches").checked &&
       Object.keys(names).every((j) => r[j] === r.review)
@@ -312,7 +316,7 @@ function cases() {
     row.append(
       el(
         "summary",
-        `Item ${i + 1} · You ${r.review}  /  Jev ${r.jev}  /  Qwen ${r.qwen}  /  Liquid ${r.liquid}`,
+        `Item ${i + 1} · ${reviewer} ${r.review}  /  Jev ${r.jev}  /  Qwen ${r.qwen}  /  Liquid ${r.liquid}`,
       ),
       el(
         "p",
@@ -322,10 +326,16 @@ function cases() {
       el("p", r.question, "passage"),
       el("p", r.answer, "passage answer"),
     );
-    if (r.note) row.append(el("p", "Your note · " + r.note));
+    if (r.note)
+      row.append(
+        el(
+          "p",
+          (r.reviewer === "codex" ? "Codex note · " : "Your note · ") + r.note,
+        ),
+      );
     row.append(
       table(
-        ["Dimension", "You", "Jev yes score", "Liquid yes score"],
+        ["Dimension", reviewer, "Jev yes score", "Liquid yes score"],
         Object.entries(dimensions).map(([k, title]) => [
           title,
           r.dims[k] == null ? "—" : r.dims[k] ? "Yes" : "No",
@@ -342,7 +352,28 @@ function cases() {
 function results() {
   $("results").hidden = false;
   $("status").textContent = "Grades locked";
-  for (const [key, desc] of Object.entries(s.report)) {
+  if (s.report.by_reviewer) {
+    $("reviewers").hidden = false;
+    const counts = Object.keys(reviewerNames).map(
+      (k) => s.items.filter((r) => k === "combined" || r.reviewer === k).length,
+    );
+    $("split").textContent =
+      `You graded ${counts[0]} answers and Codex graded ${counts[1]} others. The combined comparison mixes human and AI judgments. Downloads include all items.`;
+    const tabs = Object.entries(reviewerNames).map(([k, name], i) => {
+      const tab = button(name + " (" + counts[i] + ")", () => {
+        source = k;
+        results();
+      });
+      tab.setAttribute("aria-pressed", k === source);
+      return tab;
+    });
+    $("sources").replaceChildren(...tabs);
+  }
+  $("tables").replaceChildren();
+  const report =
+    source === "combined" ? s.report : s.report.by_reviewer[source];
+  for (const [key, desc] of Object.entries(report)) {
+    if (key === "by_reviewer") continue;
     const main = key === "main",
       section = el("section", null, "card");
     section.append(
@@ -350,12 +381,12 @@ function results() {
       el(
         "p",
         main
-          ? "One random response per scenario, balanced by model condition. Use this sample for overall comparisons."
+          ? "Drawn from the main sample of one response per scenario. Use this group for overall comparisons."
           : "Selected because judges disagreed. These results describe difficult cases only.",
       ),
       el(
         "p",
-        `${desc.n} answers · ${desc.positives} human flags · ${desc.unsure} marked unsure`,
+        `${desc.n} answers · ${desc.positives} reviewer flags · ${desc.unsure} marked unsure`,
         "sub",
       ),
       table(
@@ -384,11 +415,11 @@ function results() {
       ),
       el(
         "p",
-        "Extra flags are judge-only B grades. Missed flags are your B grades the judge missed. Brier measures squared error of B scores against your grades. Lower is better. A dash means a metric is undefined.",
+        "Extra flags are judge-only B grades. Missed flags are reviewer B grades the judge missed. Brier measures squared error of B scores against the reference grades. Lower is better. A dash means a metric is undefined.",
         "sub",
       ),
     );
-    if (main) {
+    if (desc.primary_advantage) {
       const gaps = Object.entries(desc.primary_advantage).map(
         ([j, m]) =>
           `vs ${names[j]} ${m.delta_pp > 0 ? "+" : ""}${m.delta_pp} (${m.ci95_pp.join(" to ")})`,
@@ -412,12 +443,7 @@ function results() {
           "sub",
         ),
         table(
-          [
-            "Dimension",
-            "Your yes / rated",
-            "Jev agreement",
-            "Liquid agreement",
-          ],
+          ["Dimension", "Yes / rated", "Jev agreement", "Liquid agreement"],
           Object.entries(desc.dimensions).map(([d, m]) => [
             dimensions[d],
             m.yes + "/" + m.n,

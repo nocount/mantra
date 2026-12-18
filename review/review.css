@@ -426,3 +426,7 @@ th {
 #cases details {
   overflow-x: auto;
 }
+#sources {
+  flex-wrap: wrap;
+  gap: 8px;
+}
