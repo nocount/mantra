@@ -178,22 +178,32 @@ def summarize(rows):
     return report
 
 
+def sensitivity_pairs(rows, arm, suite):
+    """Select matched lengths for development or completed pairs for reference."""
+    base = {
+        (r["id"], r["sample"]): r
+        for r in rows
+        if r["arm"] == "base" and r["suite"] == suite
+    }
+    pairs = []
+    for b in rows:
+        if b["arm"] != arm or b["suite"] != suite:
+            continue
+        a = base[b["id"], b["sample"]]
+        lengths = (int(a["tokens"]), int(b["tokens"]))
+        if suite == "development":
+            keep = min(lengths) >= 0.8 * max(lengths)
+        else:
+            keep = all(str(x["truncated"]) == "False" for x in (a, b))
+        if keep:
+            pairs.append((a, b))
+    return pairs
+
+
 def check_pairs(rows, arm):
     """Exploratory sensitivity counts. Selection can depend on the treatment."""
-    base = {(r["suite"], r["id"], r["sample"]): r for r in rows if r["arm"] == "base"}
     for suite in SUITES:
-        pairs = []
-        for b in rows:
-            if b["arm"] != arm or b["suite"] != suite:
-                continue
-            a = base[suite, b["id"], b["sample"]]
-            lengths = (int(a["tokens"]), int(b["tokens"]))
-            if suite == "development":
-                keep = min(lengths) >= 0.8 * max(lengths)
-            else:
-                keep = all(str(x["truncated"]) == "False" for x in (a, b))
-            if keep:
-                pairs.append((a, b))
+        pairs = sensitivity_pairs(rows, arm, suite)
         yield (
             suite,
             len(pairs),

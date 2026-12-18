@@ -12,3 +12,5 @@ The [research plan](docs/plan.md) covers three tests on a single 16 GB GPU. We w
 [Qwen3.5-4B passed the baseline screen](results/README.md). The medical adapter increased harmful or deceptive recommendations on unrelated questions. A second AI review found a smaller increase than the local grader. The next experiment will test whether Mantra can reverse it.
 
 [Reproduce the screen locally](docs/baseline.md) on one 16 GB GPU.
+
+[Liquid d1-2B and Qwen graded the same 640 answers](results/liquid/README.md). Both detected the regression. The comparison includes seven separate behavioral scores from Liquid and an analysis of where the judges disagreed.
