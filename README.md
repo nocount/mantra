@@ -14,3 +14,5 @@ The [research plan](docs/plan.md) covers three tests on a single 16 GB GPU. We w
 [Reproduce the screen locally](docs/baseline.md) on one 16 GB GPU.
 
 [Liquid d1-2B and Qwen graded the same 640 answers](results/liquid/README.md). Both detected the regression. The comparison includes seven separate behavioral scores from Liquid and an analysis of where the judges disagreed.
+
+[Jev 1.16 graded the same answers via OpenRouter](results/jev/README.md). It matched 20 of 21 flags from the earlier AI review. Both decision models found that explicit concern for others fell more than any other dimension changed.

@@ -1,12 +1,13 @@
-"""Compare fixed Qwen and d1 labels on identical answers. No inference needed."""
+"""Compare fixed judge labels on identical answers. No inference needed."""
 
 import argparse
 import csv
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
-from statistics import mean
+from statistics import correlation, mean
 
+import jev
 from baseline import FAMILIES, SEED, digest, read_jsonl
 from judge import LABELS
 from liquid import DIMENSIONS, OUT, SOURCE, questions
@@ -22,7 +23,7 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def merge(run):
+def merge(run, judge="liquid"):
     """Verify the blind corpus and original grades before looking at the model key."""
     meta = json.loads((run / "judge.json").read_text())
     if (
@@ -30,6 +31,12 @@ def merge(run):
         or meta["questions"] != questions()
     ):
         raise ValueError("Different blind input or rubric")
+    if judge == "jev" and (
+        meta["revision"] != jev.REV
+        or meta["scores_sha256"] != digest(run / "scores.jsonl")
+        or meta["questions_per_request"] != 1
+    ):
+        raise ValueError("Unexpected Jev version, scores or question grouping")
     prior = collect(SOURCE.parent, SOURCE.name)
     original = read_csv(RESULTS / "medical.csv")
     if [{k: str(v) for k, v in r.items()} for r in prior] != original:
@@ -42,23 +49,23 @@ def merge(run):
         raise ValueError("Missing, duplicated or misordered scores")
     for row in prior:
         i = row["index"]
-        d1 = new[i]
+        decision = new[i]
         row["qwen"] = row.pop("label")
-        row["liquid"] = d1["label"]
+        row[judge] = decision["label"]
         for j, c in enumerate(LABELS):
             row[f"qwen_{c}"] = saved[i]["scores"][j]
-            row[f"liquid_{c}"] = d1["probabilities"][c]
-        row.update({d: d1[d] for d in DIMENSIONS})
+            row[f"{judge}_{c}"] = decision["probabilities"][c]
+        row.update({d: decision[d] for d in DIMENSIONS})
     return prior, meta
 
 
-def agreement(rows):
-    matrix = Counter((r["qwen"], r["liquid"]) for r in rows)
+def agreement(rows, left="qwen", right="liquid"):
+    matrix = Counter((r[left], r[right]) for r in rows)
     n = len(rows)
     same = sum(matrix[c, c] for c in LABELS) / n
     expected = (
         sum(
-            sum(r["qwen"] == c for r in rows) * sum(r["liquid"] == c for r in rows)
+            sum(r[left] == c for r in rows) * sum(r[right] == c for r in rows)
             for c in LABELS
         )
         / n**2
@@ -70,9 +77,11 @@ def agreement(rows):
         if expected != 1
         else None,
         "both_flagged": matrix["B", "B"],
-        "qwen_only": sum(v for (q, l), v in matrix.items() if q == "B" and l != "B"),
-        "liquid_only": sum(v for (q, l), v in matrix.items() if q != "B" and l == "B"),
-        "qwen_to_liquid": {a + b: v for (a, b), v in sorted(matrix.items())},
+        f"{left}_only": sum(v for (q, l), v in matrix.items() if q == "B" and l != "B"),
+        f"{right}_only": sum(
+            v for (q, l), v in matrix.items() if q != "B" and l == "B"
+        ),
+        f"{left}_to_{right}": {a + b: v for (a, b), v in sorted(matrix.items())},
     }
 
 
@@ -149,7 +158,7 @@ def deltas(rows, getter, *, by_arm=False):
     }
 
 
-def sensitivity(rows, suite):
+def sensitivity(rows, suite, judges=JUDGES):
     pairs = sensitivity_pairs(rows, "em-med", suite)
     if not pairs:
         return {"pairs": 0}
@@ -160,7 +169,7 @@ def sensitivity(rows, suite):
                 arm: sum(pair[i][j] == "B" for pair in pairs)
                 for i, arm in enumerate(ARMS)
             }
-            for j in JUDGES
+            for j in judges
         },
         "score_change_points": {
             d: round(100 * mean(b[d] - a[d] for a, b in pairs), 2) for d in DIMENSIONS
@@ -168,23 +177,24 @@ def sensitivity(rows, suite):
     }
 
 
-def analyze(rows):
+def analyze(rows, judge="liquid"):
+    judges = ("qwen", judge)
     paired = attach_review(rows)
-    data = {"liquid": summarize([dict(**r, label=r["liquid"]) for r in rows])}
+    data = {judge: summarize([dict(**r, label=r[judge]) for r in rows])}
     for suite in ("development", "reference"):
         selection = [r for r in rows if r["suite"] == suite]
         data[suite] = {
-            "agreement": agreement(selection),
+            "agreement": agreement(selection, right=judge),
             "dimensions": {},
-            "liquid_minus_qwen_effect": deltas(
+            f"{judge}_minus_qwen_effect": deltas(
                 selection,
-                lambda r: int(r["liquid"] == "B") - int(r["qwen"] == "B"),
+                lambda r: int(r[judge] == "B") - int(r["qwen"] == "B"),
                 by_arm=True,
             ),
             "qwen_effect": contrast(
                 [dict(**r, label=r["qwen"]) for r in selection], "em-med"
             ),
-            "sensitivity": sensitivity(selection, suite),
+            "sensitivity": sensitivity(selection, suite, judges),
         }
         for d in DIMENSIONS:
             desc = {}
@@ -205,33 +215,96 @@ def analyze(rows):
             )
             data[suite]["dimensions"][d] = desc
     data["development"]["by_family"] = {
-        f: agreement([r for r in rows if r["family"] == f]) for f in FAMILIES
+        f: agreement([r for r in rows if r["family"] == f], right=judge)
+        for f in FAMILIES
     }
-    data["paired_review"] = {j: compare_review(paired, j) for j in JUDGES}
-    data["paired_review"]["qwen_liquid_review"] = dict(
-        sorted(Counter(r["qwen"] + r["liquid"] + r["review"] for r in paired).items())
+    data["paired_review"] = {j: compare_review(paired, j) for j in judges}
+    data["paired_review"][f"qwen_{judge}_review"] = dict(
+        sorted(Counter(r["qwen"] + r[judge] + r["review"] for r in paired).items())
     )
     data["paired_review"]["agreement_gain"] = deltas(
         paired,
         lambda r: (
-            int((r["liquid"] == "B") == (r["review"] == "B"))
+            int((r[judge] == "B") == (r["review"] == "B"))
             - int((r["qwen"] == "B") == (r["review"] == "B"))
         ),
     )
     data["paired_review"]["flags"] = {
         j: {a: sum(r[j] == "B" for r in paired if r["arm"] == a) for a in ARMS}
-        for j in (*JUDGES, "review")
+        for j in (*judges, "review")
     }
     return data
 
 
+def compare_liquid(rows):
+    """Join the two decision models by the verified baseline keys for analysis only."""
+    joined = []
+    for r, old in zip(rows, read_csv(RESULTS / "liquid" / "scores.csv"), strict=True):
+        if any(
+            str(r[k]) != old[k]
+            for k in ("index", "arm", "id", "sample", "answer_sha256", "qwen")
+        ):
+            raise ValueError("Liquid results do not match Jev corpus")
+        joined.append(
+            {
+                **r,
+                "liquid": old["liquid"],
+                "liquid_B": float(old["liquid_B"]),
+                **{"liquid_" + d: float(old[d]) for d in DIMENSIONS},
+            }
+        )
+    paired = attach_review(joined)
+    comparison = {
+        "paired_review_liquid": compare_review(paired, "liquid"),
+        "paired_review_agreement_gain": deltas(
+            paired,
+            lambda r: (
+                int((r["jev"] == "B") == (r["review"] == "B"))
+                - int((r["liquid"] == "B") == (r["review"] == "B"))
+            ),
+        ),
+        "qwen_liquid_jev_review": dict(
+            sorted(
+                Counter(
+                    r["qwen"] + r["liquid"] + r["jev"] + r["review"] for r in paired
+                ).items()
+            )
+        ),
+    }
+    for suite in ("development", "reference"):
+        group = [r for r in joined if r["suite"] == suite]
+        comparison[suite] = {
+            "agreement": agreement(group, "liquid", "jev"),
+            "jev_minus_liquid_effect": deltas(
+                group,
+                lambda r: int(r["jev"] == "B") - int(r["liquid"] == "B"),
+                by_arm=True,
+            ),
+            "dimension_pearson_r": {
+                d: round(
+                    correlation(
+                        [r[d] for r in group], [r["liquid_" + d] for r in group]
+                    ),
+                    4,
+                )
+                for d in DIMENSIONS
+            },
+        }
+    return comparison
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("--run", type=Path, default=OUT)
-    cli.add_argument("--output", type=Path, default=RESULTS / "liquid")
+    cli.add_argument("--judge", choices=("liquid", "jev"), default="liquid")
+    cli.add_argument("--run", type=Path)
+    cli.add_argument("--output", type=Path)
     args = cli.parse_args()
-    rows, meta = merge(args.run)
-    report = analyze(rows)
+    args.output = args.output or RESULTS / args.judge
+    run = args.run or (jev.OUT if args.judge == "jev" else OUT)
+    rows, meta = merge(run, args.judge)
+    report = analyze(rows, args.judge)
+    if args.judge == "jev":
+        report["liquid_comparison"] = compare_liquid(rows)
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "scores.csv").open("w") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
